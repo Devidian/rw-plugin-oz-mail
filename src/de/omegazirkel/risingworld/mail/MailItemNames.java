@@ -33,7 +33,16 @@ public final class MailItemNames {
     }
 
     public static String label(String itemName, int variant, String language) {
-        String localized = localizedName(itemName, variant, language);
+        String localized = TechnicalObjectLocalization.resolve(itemName, language);
+        if (localized != null) return localized;
+        ObjectDefinition object = objectDefinition(itemName, variant);
+        if (object != null) {
+            localized = TechnicalObjectLocalization.resolve(object.name, language);
+            if (localized != null) return localized;
+        }
+        localized = localizedName(itemName, variant, language);
+        String resolved = TechnicalObjectLocalization.resolve(localized, language);
+        if (resolved != null) return resolved;
         return blank(localized) ? label(itemName, variant) : localized.trim();
     }
 

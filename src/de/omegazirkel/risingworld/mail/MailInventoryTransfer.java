@@ -137,6 +137,13 @@ public final class MailInventoryTransfer {
                         ? item.getLocalizedName(language)
                         : MailItemNames.localizedName(itemName, item.getVariant(), language);
         if (localizedName == null || localizedName.isBlank()) localizedName = item.getLocalizedName(language);
+        String technicalName = TechnicalObjectLocalization.resolve(itemName, language);
+        if (technicalName == null) {
+            ObjectDefinition object = MailItemNames.objectDefinition(itemName, item.getVariant());
+            if (object != null) technicalName = TechnicalObjectLocalization.resolve(object.name, language);
+        }
+        if (technicalName == null) technicalName = TechnicalObjectLocalization.resolve(localizedName, language);
+        if (technicalName != null) localizedName = technicalName;
         String displayName = localizedName == null || localizedName.isBlank()
                 ? MailItemNames.label(itemName, item.getVariant())
                 : localizedName.trim();

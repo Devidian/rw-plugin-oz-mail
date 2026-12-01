@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.5.1] - 2026-12-01 | Rising World 0.9.4 compatibility
+
+- Update compatibility for Rising World 0.9.4.
+- Show technical water drops and smoke in attachment labels using the selected game language.
+
+
 ## [0.5.0] - 2026-11-28 | OZ Events integration
 
 - Administrative mail reconciliation events are available through OZ Events with per-event controls. Previous Discord audit channel settings are ignored.
