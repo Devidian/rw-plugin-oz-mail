@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.5.2] - 2026-12-04 | Localized tooltips
+
+- A localized tooltip identifies the compose recipient picker.
+- Requires OZ Tools 0.31.3 or later.
+
 ## [0.5.1] - 2026-12-01 | Rising World 0.9.4 compatibility
 
 - Update compatibility for Rising World 0.9.4.

@@ -673,6 +673,7 @@ public final class MailOverlay extends BasePluginOverlayWithTabs {
             active = MailTab.PLAYERS;
             rebuild();
         });
+        recipients.setTextTooltip(t().get("mail.ui.select_recipient", uiPlayer));
         recipients.setPivot(Pivot.UpperLeft);
         recipients.setPosition(0, 22, false);
         recipients.style.left.set(92, Unit.Percent);
