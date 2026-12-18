@@ -1,6 +1,8 @@
 # OZMail
 
-**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
+Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. Attachment buttons keep their position and styling as they are enabled or disabled.
+
+**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4.5 JAR.
 
 Players can hide the Mail shortcut in the plugin settings. It remains visible by default.
 
@@ -89,7 +91,7 @@ Object-kit inventory selections use the localized object name. Selected and rece
 
 Each event code has an `eventLogs.<code>.enabled` world setting and an administrator setting. Missing values default to enabled. The switches only control event reporting.
 
-Event reports use the optional OZ Events provider. Install OZ Tools 0.31.0 or later before installing this plugin.
+Event reports use the optional OZ Events provider. Install OZ Tools 0.37.0 or later before installing this plugin.
 Gameplay continues when OZ Events is absent. Existing Discord event channel and thread
 settings no longer route these reports. Configure the event language, retention and
 optional Discord forwarding in OZ Events. Forwarding is disabled by default and

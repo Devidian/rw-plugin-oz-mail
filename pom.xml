@@ -6,7 +6,7 @@
 
     <groupId>com.github.devidian</groupId>
     <artifactId>rw-plugin-oz-mail</artifactId>
-    <version>0.5.2</version>
+    <version>0.5.3</version>
     <name>OZMail</name>
     <description>In-game mail for Rising World</description>
 
@@ -21,12 +21,12 @@
         <dependency>
             <groupId>com.github.devidian</groupId>
             <artifactId>rw-plugin-oz-tools</artifactId>
-            <version>0.31.3</version>
+            <version>0.37.0</version>
         </dependency>
         <dependency>
             <groupId>net.risingworld</groupId>
             <artifactId>PluginAPI</artifactId>
-            <version>0.9.4</version>
+            <version>0.9.4.5</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -72,7 +72,7 @@
                 <artifactId>maven-install-plugin</artifactId>
                 <version>3.1.1</version>
                 <executions><execution><id>install-plugin-api</id><phase>validate</phase><goals><goal>install-file</goal></goals><configuration>
-                    <file>${basedir}/libs/PluginAPI.jar</file><groupId>net.risingworld</groupId><artifactId>PluginAPI</artifactId><version>0.9.4</version><packaging>jar</packaging>
+                    <file>${basedir}/libs/PluginAPI.jar</file><groupId>net.risingworld</groupId><artifactId>PluginAPI</artifactId><version>0.9.4.5</version><packaging>jar</packaging>
                 </configuration></execution></executions>
             </plugin>
             <plugin>

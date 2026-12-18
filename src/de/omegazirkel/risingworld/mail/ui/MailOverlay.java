@@ -1185,7 +1185,6 @@ public final class MailOverlay extends BasePluginOverlayWithTabs {
             clearAttachmentsButton.setClickable(hasAttachments);
             styleAttachmentButton(clearAttachmentsButton, hasAttachments ? 0x3266E6FF : 0x38383888,
                     hasAttachments ? 0x4F7EFFFF : 0x38383888);
-            refreshButtonParent(clearAttachmentsButton);
         }
         if (confirmAttachmentsButton == null) return;
         confirmAttachmentsButton.setClickable(hasAttachments);
@@ -1199,7 +1198,6 @@ public final class MailOverlay extends BasePluginOverlayWithTabs {
             confirmAttachmentsButton.setText(t().get("mail.ui.attachment.confirm", uiPlayer));
             styleAttachmentButton(confirmAttachmentsButton, 0xC6953FFF, 0xE0B453FF);
         }
-        refreshButtonParent(confirmAttachmentsButton);
     }
 
     private void styleAttachmentButton(AdvancedButton button, int background, int hover) {
@@ -1207,14 +1205,6 @@ public final class MailOverlay extends BasePluginOverlayWithTabs {
         button.setHoverBackgroundColor(hover);
         button.setBorder(1);
         button.setHoverBorderWidth(1);
-    }
-
-    /** Rising World's hover style cache needs a reattach after enabled-state changes. */
-    private void refreshButtonParent(AdvancedButton button) {
-        UIElement parent = button.getParent();
-        if (parent == null) return;
-        parent.removeChild(button);
-        parent.addChild(button);
     }
 
     private void addComposeField(OZUIElement form, String labelText, UIElement field, float x, int y,

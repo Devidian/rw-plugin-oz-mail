@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.5.3] - 2026-12-18
+
+- Attachment buttons keep their position and styling as they are enabled or disabled.
+- Requires Rising World 0.9.4.5 and OZ Tools 0.37.0.
+
 ## [0.5.2] - 2026-12-04 | Localized tooltips
 
 - A localized tooltip identifies the compose recipient picker.
