@@ -417,7 +417,7 @@ public final class MailService {
         if (senderPlugin == null || senderPlugin.isBlank() || recipientDbId <= 0) {
             return MailSendResult.failed(MailResultCode.INVALID_REQUEST, "plugin sender and recipient database id are required");
         }
-        if (!settings.isTrustedPluginSender(senderPlugin)) {
+        if (!settings.acceptAllPluginSenders && !settings.isTrustedPluginSender(senderPlugin)) {
             return MailSendResult.failed(MailResultCode.PLUGIN_NOT_TRUSTED, "plugin sender is not trusted");
         }
         MailSendResult validation = validate(recipientDbId, subject, body, attachments, 0L, MAX_PLUGIN_ATTACHMENTS);

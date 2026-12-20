@@ -83,9 +83,10 @@ Erfolgreiche, verifizierte `SEND`-Auflösungen werden an OZ Events gemeldet, sof
 
 ## Current limits / Aktuelle Grenzen
 
-- Plugin mail is text-only and requires an explicit `trustedPluginSenders`
-  allowlist entry. / Plugin-Mail ist rein textbasiert und benötigt einen
-  expliziten `trustedPluginSenders`-Allowlist-Eintrag.
+- Mail accepts all plugin senders by default. Disable `acceptAllPluginSenders`
+  to enforce `trustedPluginSenders`. / Mail akzeptiert standardmäßig alle Plugins
+  als Absender. Bei deaktiviertem `acceptAllPluginSenders` gilt die Liste
+  `trustedPluginSenders`.
 - The bridge requires the request sender name to match the consuming plugin's
   own `plugin.yml` name; aliases are rejected. / Die Bridge verlangt, dass der
   Sendername der Anfrage dem eigenen `plugin.yml`-Namen des konsumierenden

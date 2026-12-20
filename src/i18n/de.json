@@ -461,6 +461,10 @@
         "desc": "Sekunden zwischen Spieler-Mails.",
         "label": "Sende-Cooldown"
       },
+      "acceptallpluginsenders": {
+        "desc": "Wenn deaktiviert, dürfen nur aufgeführte Plugins Mail senden.",
+        "label": "Alle Plugins als Absender akzeptieren"
+      },
       "trustedpluginsenders": {
         "desc": "Kommagetrennte Plugin-Namen.",
         "label": "Vertrauenswürdige Sender"

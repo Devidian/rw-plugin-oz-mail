@@ -461,6 +461,10 @@
         "desc": "Seconds between player mails.",
         "label": "Send cooldown"
       },
+      "acceptallpluginsenders": {
+        "desc": "When disabled, only listed plugins can send mail.",
+        "label": "Accept all plugin senders"
+      },
       "trustedpluginsenders": {
         "desc": "Comma-separated plugin names.",
         "label": "Trusted senders"

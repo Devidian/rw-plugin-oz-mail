@@ -20,9 +20,9 @@ The administrator audit view localizes known event types and includes the event 
 The shared OZ Tools `MailBridge` provides API version 3 for text and trusted
 plugin-originated attachments. Consumers must use a stable correlation ID;
 repeated requests with the same ID return the original completed result.
-The operator must explicitly list each sender plugin in
-`trustedPluginSenders` in `settings.<world>.json`; all canonical OZ plugins are
-present in the default settings. Attachment callers transfer already-owned custody to
+By default, Mail accepts all plugin senders, including on upgrade. Set
+`general.acceptAllPluginSenders` to false in `settings.<world>.json` to enforce
+`general.trustedPluginSenders`. Switching modes preserves the list. Attachment callers transfer already-owned custody to
 Mail and may probe mailbox capacity before changing external inventory. COD is
 not accepted through this bridge. The request sender name must match the
 consumer plugin's own `plugin.yml` name.

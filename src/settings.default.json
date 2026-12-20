@@ -9,6 +9,7 @@
     "recentPlayerDays": 30,
     "extraMailboxBasePrice": 1000,
     "extraMailboxPriceIncreaseFactor": 1,
+    "acceptAllPluginSenders": true,
     "trustedPluginSenders": [
       "OZ - Admin Utils",
       "OZ - Bosses",
@@ -19,6 +20,7 @@
       "OZ - Mail",
       "OZ - Marketplace",
       "OZ - Rewards",
+      "OZ - Server Gallery",
       "OZ - Shop",
       "OZ - Service NPC",
       "OZ - Tools",

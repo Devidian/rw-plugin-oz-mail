@@ -29,10 +29,22 @@ public class MailServicePluginAttachmentTest {
             MailAttachment attachment = new MailAttachment(
                     "wood", 0, 2, "wood:0:2:100:0::0", 100, (short) 0, "", 0);
 
+            var toggle = settings.adminSettingsEntries().stream()
+                    .filter(entry -> "acceptAllPluginSenders".equals(entry.getKey())).findFirst().orElseThrow();
+            assertEquals(AdminSettingsType.BOOLEAN, toggle.getType());
+            assertTrue(settings.acceptAllPluginSenders);
+            assertTrue(service.sendPluginMail("Other", 42, "Buyer", "Title", "Body", List.of(), "open").success());
+            assertEquals(MailResultCode.INVALID_REQUEST, service.sendPluginMail(
+                    "Other", 42, "Buyer", "Title", "Body", java.util.Collections.nCopies(1025, attachment), "limit").code());
+            assertTrue(toggle.write("false"));
+            assertEquals(MailResultCode.PLUGIN_NOT_TRUSTED, service.sendPluginMail(
+                    "Other", 42, "Buyer", "Title", "Body", List.of(), "closed").code());
             assertTrue(service.canReceivePluginMail(42));
             MailService.MailSendResult first = service.sendPluginMail(
                     "OZ - Marketplace", 42, "Buyer", "Wanted listing", "Delivery",
                     List.of(attachment), "wanted-1-2");
+            assertTrue(toggle.write("true"));
+            assertEquals(java.util.Set.of("oz - marketplace"), settings.trustedPluginSenders);
             MailService.MailSendResult duplicate = service.sendPluginMail(
                     "OZ - Marketplace", 42, "Buyer", "Wanted listing", "Delivery",
                     List.of(attachment), "wanted-1-2");

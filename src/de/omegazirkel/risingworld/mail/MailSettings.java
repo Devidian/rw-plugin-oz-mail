@@ -36,6 +36,7 @@ public final class MailSettings {
     public boolean enableExtraMailboxShopOffer;
     public long extraMailboxBasePrice;
     public double extraMailboxPriceIncreaseFactor;
+    public boolean acceptAllPluginSenders;
     public Set<String> trustedPluginSenders = Set.of();
     private final Path settingsFile;
     private final Path defaultSettingsFile;
@@ -63,6 +64,7 @@ public final class MailSettings {
         enableExtraMailboxShopOffer = bool(values, defaults, "enableExtraMailboxShopOffer", true);
         extraMailboxBasePrice = longValue(values, defaults, "extraMailboxBasePrice", 1000L, 0L, Long.MAX_VALUE);
         extraMailboxPriceIncreaseFactor = decimal(values, defaults, "extraMailboxPriceIncreaseFactor", 1d, 1d, 100d);
+        acceptAllPluginSenders = bool(values, defaults, "acceptAllPluginSenders", true);
         trustedPluginSenders = trustedPluginSenders(values, defaults);
         currentSettings = values;
         defaultSettings = defaults;
@@ -116,6 +118,8 @@ public final class MailSettings {
                         "Multiplikator je bereits gekauftem Extra-Postfach; 1 bedeutet kein Anstieg. / Multiplier per purchased extra mailbox; 1 means no increase.", AdminSettingsType.STRING),
                 AdminSettingsEntry.group("bridge", "Plugin-Bridge / Plugin bridge",
                         "Vertrauensgrenze für Plugin-Mails und Anhänge. / Trust boundary for plugin mail and attachments."),
+                entry("acceptAllPluginSenders", "Alle Plugins als Absender akzeptieren / Accept all plugin senders",
+                        "Wenn deaktiviert, gilt die Senderliste. / When disabled, enforce the sender list.", AdminSettingsType.BOOLEAN),
                 entry("trustedPluginSenders", "Vertrauenswürdige Sender / Trusted senders",
                         "Kommagetrennte Plugin-Namen. / Comma-separated plugin names.", AdminSettingsType.TEXT)));
         entries.addAll(eventLogs.entries(settingsFile));
