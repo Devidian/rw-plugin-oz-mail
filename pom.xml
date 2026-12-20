@@ -6,7 +6,7 @@
 
     <groupId>com.github.devidian</groupId>
     <artifactId>rw-plugin-oz-mail</artifactId>
-    <version>0.5.3</version>
+    <version>0.6.0</version>
     <name>OZMail</name>
     <description>In-game mail for Rising World</description>
 

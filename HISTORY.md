@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.6.0] - 2026-12-20
+
+- Mail now accepts all plugin senders by default, including on upgrade. To restrict delivery to your trusted list, turn off “Accept all plugin senders” under Plugin Bridge. Your list is preserved. New default lists include OZ Server Gallery. Message and attachment validation still applies.
+
 ## [0.5.3] - 2026-12-18
 
 - Attachment buttons keep their position and styling as they are enabled or disabled.
